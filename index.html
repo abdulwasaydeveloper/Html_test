@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML Quiz App</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #0f172a;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.quiz-box {
+  background: #1e293b;
+  padding: 25px;
+  width: 400px;
+  border-radius: 10px;
+}
+
+h2 {
+  margin-bottom: 15px;
+}
+
+.option {
+  background: #334155;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.option:hover {
+  background: #475569;
+}
+
+#nextBtn {
+  margin-top: 15px;
+  padding: 10px;
+  width: 100%;
+  background: #22c55e;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+#timer {
+  text-align: right;
+  margin-bottom: 10px;
+  color: #facc15;
+}
+</style>
+
+</head>
+<body>
+
+<div class="quiz-box">
+  <div id="timer">Time: 15</div>
+  <h2 id="question">Question</h2>
+  <div id="options"></div>
+  <button id="nextBtn">Next</button>
+</div>
+
+<script>
+
+const quiz = [
+   {q:"HTML ka full form kya hai?", a:["Hyper Text Markup Language","High Text Machine Language","Hyper Tool Multi Language","None"], correct:0},
+  {q:"HTML kis liye use hota hai?", a:["Game banana","Website structure banana","App banana","Database"], correct:1},
+  {q:"HTML file ka extension kya hota hai?", a:[".js",".html",".css",".py"], correct:1},
+  {q:"HTML ka main tag kaunsa hai?", a:["<body>","<head>","<html>","<title>"], correct:2},
+  {q:"Website ka visible part kis tag me hota hai?", a:["<head>","<body>","<html>","<title>"], correct:1},
+
+  {q:"Heading ke liye kaunsa tag use hota hai?", a:["<p>","<h1>","<div>","<span>"], correct:1},
+  {q:"Sabse badi heading kaunsi hoti hai?", a:["<h6>","<h1>","<head>","<big>"], correct:1},
+  {q:"Sabse chhoti heading kaunsi hoti hai?", a:["<h6>","<h1>","<small>","<p>"], correct:0},
+
+  {q:"Paragraph ke liye kaunsa tag hota hai?", a:["<para>","<p>","<text>","<h1>"], correct:1},
+  {q:"Line break ke liye kaunsa tag use hota hai?", a:["<break>","<lb>","<br>","<line>"], correct:2},
+
+  {q:"Image ke liye kaunsa tag use hota hai?", a:["<img>","<image>","<pic>","<src>"], correct:0},
+  {q:"Link banane ke liye kaunsa tag hai?", a:["<link>","<a>","<href>","<url>"], correct:1},
+
+  {q:"Title tag kahan likha jata hai?", a:["<body>","<head>","<html>","<footer>"], correct:1},
+  {q:"<title> tag ka kaam kya hai?", a:["Page ka naam dikhana","Image show karna","Link banana","Color change"], correct:0},
+
+  {q:"HTML comments kaise likhte hain?", a:["// comment","<!-- comment -->","## comment","** comment"], correct:1},
+
+  {q:"Bold text ke liye kaunsa tag hai?", a:["<b>","<bold>","<stronger>","<text>"], correct:0},
+
+  {q:"HTML case sensitive hoti hai?", a:["Yes","No","Kabhi kabhi","Pata nahi"], correct:1},
+
+  {q:"Do tags ke beech likha text kya kehlata hai?", a:["Value","Content","Attribute","Link"], correct:1},
+
+  {q:"<h1> kis liye use hota hai?", a:["Image","Heading","Link","List"], correct:1},
+
+  {q:"<html> tag kya batata hai?", a:["CSS start","HTML document start","JS start","End"], correct:1}
+
+];
+
+let current = 0;
+let score = 0;
+let time = 15;
+let timer;
+
+const questionEl = document.getElementById("question");
+const optionsEl = document.getElementById("options");
+const nextBtn = document.getElementById("nextBtn");
+const timerEl = document.getElementById("timer");
+
+function loadQuestion() {
+  clearInterval(timer);
+  time = 15;
+  startTimer();
+
+  let q = quiz[current];
+  questionEl.innerText = q.q;
+  optionsEl.innerHTML = "";
+
+  q.a.forEach((opt, i) => {
+    let div = document.createElement("div");
+    div.classList.add("option");
+    div.innerText = opt;
+    div.onclick = () => selectAnswer(i);
+    optionsEl.appendChild(div);
+  });
+}
+
+function selectAnswer(i) {
+  if (i === quiz[current].correct) {
+    score++;
+  }
+  nextQuestion();
+}
+
+function nextQuestion() {
+  current++;
+  if (current < quiz.length) {
+    loadQuestion();
+  } else {
+    showResult();
+  }
+}
+
+nextBtn.onclick = nextQuestion;
+
+function showResult() {
+  questionEl.innerText = "Quiz Finished 🎉";
+  optionsEl.innerHTML = `<h3>Your Score: ${score} / ${quiz.length}</h3>`;
+  nextBtn.style.display = "none";
+  timerEl.style.display = "none";
+}
+
+function startTimer() {
+  timerEl.innerText = "Time: " + time;
+  timer = setInterval(() => {
+    time--;
+    timerEl.innerText = "Time: " + time;
+    if (time === 0) {
+      nextQuestion();
+    }
+  }, 1000);
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
